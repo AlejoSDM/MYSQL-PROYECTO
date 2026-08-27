@@ -16,9 +16,11 @@ END$$
  
 DELIMITER ;
  
--- Prueba: INSERT INTO detalle_pedido (id_pedido, id_pizza, cantidad, precio_unitario, subtotal)
---         VALUES (1, 1, 2, 25000, 50000);
---         Después revisa: SELECT * FROM ingredientes;
+-- Prueba: INSERT INTO detalle_pedido 
+--  (id_pedido, id_pizza, cantidad, precio_unitario, subtotal)
+--  VALUES (1, 1, 2, 25000, 50000);
+
+-- SELECT * FROM ingredientes;
  
  
 -- =====================================================================
@@ -62,5 +64,12 @@ END$$
  
 DELIMITER ;
  
+ PASAR HORA DE ENTREGA A NULA PARA PRUEBA:
+ UPDATE domicilios
+SET hora_entrega = NULL
+WHERE id_domicilio = 1;
+ PARA PROBAR PRIMERO PASARLOS A OCUPADOS:
+ UPDATE repartidores SET estado = "ocupado" WHERE id_persona = 1;
+
 -- Prueba: UPDATE domicilios SET hora_entrega = NOW() WHERE id_domicilio = 1;
 --         Después revisa: SELECT * FROM repartidores;
